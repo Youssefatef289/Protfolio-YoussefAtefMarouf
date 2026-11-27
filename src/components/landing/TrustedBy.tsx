@@ -23,17 +23,17 @@ export function TrustedBy() {
           <Brush>{trustedBy.headingName}</Brush>
         </h2>
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {trustedBy.brands.map((brand) => (
             <div
               key={brand.name}
-              className="flex h-[76px] min-w-0 items-center justify-between gap-2 border-2 border-border bg-card px-3 text-foreground shadow-brutal-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-px hover:shadow-brutal sm:h-[88px] sm:px-4"
+              className="flex h-[88px] min-w-0 items-center justify-between gap-3 border-2 border-border bg-card px-3.5 text-foreground shadow-brutal-sm transition-[transform,box-shadow] duration-150 hover:-translate-y-px hover:shadow-brutal sm:h-[96px] sm:px-4"
             >
-              <div className="min-w-0">
-                <p className="truncate text-xs font-black text-foreground sm:text-sm">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-black text-foreground">
                   {brand.name}
                 </p>
-                <p className="truncate text-[11px] font-medium text-muted-foreground sm:text-xs">
+                <p className="mt-0.5 truncate text-xs font-medium text-muted-foreground">
                   {brand.category}
                 </p>
               </div>
@@ -42,13 +42,13 @@ export function TrustedBy() {
                 style={{
                   backgroundColor: brand.color,
                 }}
-                className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border-2 border-border p-1 sm:h-14 sm:w-14"
+                className="relative flex h-14 w-16 shrink-0 items-center justify-center overflow-hidden border-2 border-border p-1.5 sm:h-16 sm:w-20"
               >
                 <Image
                   src={getImgPath(brand.logo)}
                   alt={brand.name}
-                  width={56}
-                  height={56}
+                  width={80}
+                  height={64}
                   className="h-full w-full object-contain"
                 />
               </div>

@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   title: "يوسف عاطف | مطور واجهات أمامية ومصمم تجربة مستخدم",
   description:
     "بورتفوليو يوسف عاطف معروف — مطور واجهات أمامية (React / Next.js) ومصمم UI/UX. ببني مواقع سريعة، متاجر إلكترونية، وصفحات هبوط بتحقق نتائج حقيقية للبراندات.",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
   openGraph: {
     title: "يوسف عاطف | مطور واجهات أمامية ومصمم تجربة مستخدم",
     description:
@@ -47,7 +52,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" type="image/png" href="/images/Youssef/logo.png" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased">
         {children}

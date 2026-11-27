@@ -31,7 +31,7 @@ export function About() {
         </p>
 
         {/* 4-column colored logo tiles (without cards) */}
-        <div className="mb-14 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="mb-14 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {trustedBy.brands.map((item) => (
             <div
               key={item.name}
@@ -39,15 +39,22 @@ export function About() {
                 backgroundColor: item.color,
                 color: item.textColor || "#0D0D0D",
               }}
-              className="flex h-16 items-center justify-between gap-2 border-2 border-border px-3 shadow-brutal-sm"
+              className="flex h-20 items-center justify-between gap-3 border-2 border-border px-4 shadow-brutal-sm"
             >
-              <span className="truncate text-sm font-black">{item.name}</span>
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden p-0.5">
+              <div className="min-w-0">
+                <span className="block truncate text-sm font-black">
+                  {item.name}
+                </span>
+                <span className="block truncate text-[11px] font-medium opacity-75">
+                  {item.category}
+                </span>
+              </div>
+              <div className="relative flex h-14 w-16 shrink-0 items-center justify-center overflow-hidden p-1">
                 <Image
                   src={getImgPath(item.logo)}
                   alt={item.name}
-                  width={40}
-                  height={40}
+                  width={64}
+                  height={56}
                   className="h-full w-full object-contain"
                 />
               </div>

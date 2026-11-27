@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Solid Offset Shadow -->
+  <rect x="7" y="7" width="54" height="54" fill="#000000" />
+  <!-- Main Yellow Square -->
+  <rect x="3" y="3" width="54" height="54" fill="#FACC14" stroke="#000000" stroke-width="4" />
+  <!-- Electric Blue Corner Accent -->
+  <rect x="43" y="3" width="14" height="14" fill="#314EF2" stroke="#000000" stroke-width="3" />
+  <!-- Bold Geometric "Y" Monogram -->
+  <path
+    d="M16 18 L30 35 L44 18 M30 35 L30 48"
+    stroke="#0D0D0D"
+    stroke-width="6.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>

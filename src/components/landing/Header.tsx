@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowLeft } from "lucide-react";
 import { siteContent } from "@/content/site";
+import { Logo } from "./Logo";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -26,14 +27,10 @@ export function Header() {
           {/* Logo - Start (Right in RTL) */}
           <Link
             href="#hero"
-            className="flex h-12 items-center gap-2 focus-visible:outline-2"
+            className="flex h-12 items-center focus-visible:outline-2"
             aria-label={siteContent.brand.name}
           >
-            <span className="flex h-11 items-center border-2 border-border bg-brand-yellow px-3 font-display text-xl font-black tracking-tight text-black shadow-brutal-sm">
-              <span dir="ltr" className="inline-block">
-                {siteContent.brand.logoText}
-              </span>
-            </span>
+            <Logo variant="light" />
           </Link>
 
           {/* Desktop Navigation - Center */}
@@ -84,11 +81,7 @@ export function Header() {
           aria-label="قائمة الموبايل"
         >
           <div className="flex items-center justify-between">
-            <span className="border-2 border-brand-yellow bg-brand-yellow px-3 py-1.5 font-display text-lg font-black text-black">
-              <span dir="ltr" className="inline-block">
-                {siteContent.brand.logoText}
-              </span>
-            </span>
+            <Logo variant="dark" />
 
             <button
               type="button"

@@ -28,30 +28,30 @@ export function CaseStudies() {
 
         <Eyebrow text={caseStudies.subEyebrow} />
 
-        <div className="flex flex-col gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {caseStudies.items.map((item) => (
             <a
               key={item.id}
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="yt-card group flex flex-col overflow-hidden transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal md:h-36 md:flex-row md:items-center"
+              className="yt-card group flex flex-col justify-between overflow-hidden transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal"
             >
-              {/* Thumbnail */}
-              <div className="relative aspect-video w-full shrink-0 overflow-hidden border-b-2 border-border bg-[#F7F7F5] md:aspect-auto md:h-full md:w-64 md:border-b-0 md:border-e-2">
-                <Image
-                  src={getImgPath(item.image)}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 256px"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-              </div>
+              <div>
+                {/* Thumbnail */}
+                <div className="relative aspect-video w-full overflow-hidden border-b-2 border-border bg-[#F7F7F5]">
+                  <Image
+                    src={getImgPath(item.image)}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
 
-              {/* Content + Bottom/End Action */}
-              <div className="flex flex-1 flex-col justify-between gap-3 p-5 md:flex-row md:items-center md:px-6">
-                <div className="min-w-0">
-                  <div className="mb-1 flex flex-wrap items-center gap-2">
+                {/* Content */}
+                <div className="p-5 sm:p-6">
+                  <div className="mb-2.5 flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-muted-foreground">
                       {item.tag}
                     </span>
@@ -62,19 +62,20 @@ export function CaseStudies() {
                   <h3 className="text-lg font-black leading-[1.35] tracking-[-0.025em] text-foreground">
                     {item.title}
                   </h3>
-                  <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
+                  <p className="mt-2 text-sm font-normal leading-[1.65] text-muted-foreground">
                     {item.summary}
                   </p>
                 </div>
+              </div>
 
-                <div className="flex items-center justify-between border-t border-border pt-3 md:border-t-0 md:pt-0">
-                  <span className="text-xs font-black text-foreground md:hidden">
-                    معاينة المشروع
-                  </span>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-border bg-accent text-black shadow-brutal-sm transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:shadow-brutal">
-                    <ArrowLeft className="size-4" />
-                  </span>
-                </div>
+              {/* Bottom Action Bar */}
+              <div className="mx-5 mb-5 flex items-center justify-between border-t border-border pt-4 sm:mx-6 sm:mb-6">
+                <span className="text-sm font-black text-foreground">
+                  معاينة المشروع
+                </span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-border bg-accent text-black shadow-brutal-sm transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:shadow-brutal">
+                  <ArrowLeft className="size-4" />
+                </span>
               </div>
             </a>
           ))}

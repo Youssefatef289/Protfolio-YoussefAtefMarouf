@@ -1,6 +1,7 @@
 import React from "react";
 import { MessageCircle } from "lucide-react";
 import { siteContent } from "@/content/site";
+import { Logo } from "./Logo";
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -66,9 +67,9 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-6">
           {/* Brand Column (2 cols on lg) */}
           <div className="lg:col-span-2">
-            <span className="mb-4 inline-block border-2 border-brand-yellow bg-brand-yellow px-3 py-1.5 font-display text-xl font-black text-black">
-              <span dir="ltr">{brand.logoText}</span>
-            </span>
+            <div className="mb-4">
+              <Logo variant="dark" />
+            </div>
 
             <p className="mb-6 max-w-xs text-sm font-medium leading-[1.7] text-white/75">
               {brand.tagline}
