@@ -9,14 +9,14 @@ import Loader from "@/components/Common/Loader";
 import toast, { Toaster } from "react-hot-toast";
 import AuthDialogContext from "@/app/context/AuthDialogContext";
 
-const Signin = ({ signInOpen }: { signInOpen?: any }) => {
+const Signin = ({ signInOpen }: { signInOpen?: (open: boolean) => void }) => {
   const { data: session } = useSession();
   const [username, setUsername] = useState("admin");
   const [password, setPassword] = useState("admin123");
   const [error, setError] = useState("");
   const authDialog = useContext(AuthDialogContext);
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     const notify = () => toast("Here is your toast.");
     e.preventDefault();
     const result = await signIn("credentials", {
@@ -30,7 +30,7 @@ const Signin = ({ signInOpen }: { signInOpen?: any }) => {
     }
     if (result?.status === 200) {
       setTimeout(() => {
-        signInOpen(false);
+        signInOpen?.(false);
       }, 1200);
       authDialog?.setIsSuccessDialogOpen(true);
       setTimeout(() => {

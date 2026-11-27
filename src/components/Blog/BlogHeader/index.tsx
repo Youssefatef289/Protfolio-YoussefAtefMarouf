@@ -90,7 +90,7 @@ export default async function BlogHead({ params }: Props) {
                         </div>
                         <div className="flex  gap-6 col-span-4 pt-4 md:pt-0">
                             <Image
-                                src={post.authorImage}
+                                src={post.authorImage || "/images/Youssef/Hero - Youssef.jpeg"}
                                 alt="image"
                                 className="rounded-full"
                                 width={84}

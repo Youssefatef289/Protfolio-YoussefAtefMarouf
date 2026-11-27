@@ -76,9 +76,9 @@ export const PackageStructure = () => {
                         </div>
                         <div className='flex'>
                           <div className='flex flex-col justify-between gap-2 mt-2'>
-                            {Counts.slice(0, 26).map((item) => {
+                            {Counts.slice(0, 26).map((_, idx) => {
                               return (
-                                <p className='text-xl text-black dark:text-white/50'>
+                                <p key={`p1-${idx}`} className='text-xl text-black dark:text-white/50'>
                                   |
                                 </p>
                               )
@@ -100,9 +100,9 @@ export const PackageStructure = () => {
                               </div>
                               <div className='flex'>
                                 <div className='flex flex-col justify-between gap-2 mt-2'>
-                                  {Counts.slice(0, 20).map((item) => {
+                                  {Counts.slice(0, 20).map((_, idx) => {
                                     return (
-                                      <p className='text-xl text-black dark:text-white/50'>
+                                      <p key={`p2-${idx}`} className='text-xl text-black dark:text-white/50'>
                                         |
                                       </p>
                                     )
@@ -127,9 +127,9 @@ export const PackageStructure = () => {
                                     </div>
                                     <div className='flex'>
                                       <div className='flex flex-col justify-between gap-2 mt-2'>
-                                        {Counts.slice(0, 10).map((item) => {
+                                        {Counts.slice(0, 10).map((_, idx) => {
                                           return (
-                                            <p className='text-xl text-black dark:text-white/50'>
+                                            <p key={`p3-${idx}`} className='text-xl text-black dark:text-white/50'>
                                               |
                                             </p>
                                           )
@@ -153,9 +153,9 @@ export const PackageStructure = () => {
                                           <div className='flex'>
                                             <div className='flex flex-col justify-between gap-1 mt-2'>
                                               {Counts.slice(0, 2).map(
-                                                (item) => {
+                                                (_, idx) => {
                                                   return (
-                                                    <p className='text-xl text-black dark:text-white/50'>
+                                                    <p key={`p4-${idx}`} className='text-xl text-black dark:text-white/50'>
                                                       |
                                                     </p>
                                                   )
@@ -306,9 +306,9 @@ export const PackageStructure = () => {
                                     </div>
                                     <div className='flex'>
                                       <div className='flex flex-col justify-between gap-2 mt-2'>
-                                        {Counts.slice(0, 2).map((item) => {
+                                        {Counts.slice(0, 2).map((_, idx) => {
                                           return (
-                                            <p className='text-xl text-black dark:text-white/50'>
+                                            <p key={`p5-${idx}`} className='text-xl text-black dark:text-white/50'>
                                               |
                                             </p>
                                           )
@@ -371,9 +371,9 @@ export const PackageStructure = () => {
                                     </div>
                                     <div className='flex'>
                                       <div className='flex flex-col justify-between gap-2 mt-2'>
-                                        {Counts.slice(0, 1).map((item) => {
+                                        {Counts.slice(0, 1).map((_, idx) => {
                                           return (
-                                            <p className='text-xl text-black dark:text-white/50'>
+                                            <p key={`p6-${idx}`} className='text-xl text-black dark:text-white/50'>
                                               |
                                             </p>
                                           )

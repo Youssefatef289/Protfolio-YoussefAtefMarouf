@@ -7,12 +7,12 @@ import Logo from "@/components/Layout/Header/Logo"
 import { useContext, useState } from "react";
 import Loader from "@/components/Common/Loader";
 import AuthDialogContext from "@/app/context/AuthDialogContext";
-const SignUp = ({signUpOpen}:{signUpOpen?:any}) => {
+const SignUp = ({signUpOpen}:{signUpOpen?:(open: boolean) => void}) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const authDialog = useContext(AuthDialogContext);
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setLoading(true);
@@ -38,7 +38,7 @@ const SignUp = ({signUpOpen}:{signUpOpen?:any}) => {
         setLoading(false);
       });
       setTimeout(() => {
-        signUpOpen(false);
+        signUpOpen?.(false);
       }, 1200);
       authDialog?.setIsUserRegistered(true);
 

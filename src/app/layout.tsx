@@ -1,13 +1,38 @@
+import type { Metadata } from "next";
+import { Cairo, Space_Grotesk, Anton } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Layout/Header";
-import Footer from "@/components/Layout/Footer";
-import { ThemeProvider } from "next-themes";
-import FloatingActionButton from '@/components/Common/FloatingActionButton';
-import Aoscompo from "@/utils/aos";
-import NextTopLoader from 'nextjs-toploader';
-import SessionProviderComp from "@/components/nextauth/SessionProvider";
-import { AuthDialogProvider } from "./context/AuthDialogContext";
-import { LanguageProvider } from "./context/LanguageContext";
+
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  variable: "--font-cairo",
+  display: "swap",
+});
+
+const grotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-anton",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "يوسف عاطف | مطور واجهات أمامية ومصمم تجربة مستخدم",
+  description:
+    "بورتفوليو يوسف عاطف معروف — مطور واجهات أمامية (React / Next.js) ومصمم UI/UX. ببني مواقع سريعة، متاجر إلكترونية، وصفحات هبوط بتحقق نتائج حقيقية للبراندات.",
+  openGraph: {
+    title: "يوسف عاطف | مطور واجهات أمامية ومصمم تجربة مستخدم",
+    description:
+      "ببني مواقع ومنصات ويب سريعة ومتجاوبة بتحول الزوار لعملاء حقيقيين.",
+    locale: "ar_EG",
+    type: "website",
+  },
+};
 
 export default function RootLayout({
   children,
@@ -15,33 +40,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="ar"
+      dir="rtl"
+      className={`${cairo.variable} ${grotesk.variable} ${anton.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" type="image/png" href="/images/Youssef/logo.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
       </head>
-      <body>
-        <NextTopLoader />
-        <LanguageProvider>
-          <AuthDialogProvider>
-            <SessionProviderComp>
-              <ThemeProvider
-                attribute="class"
-                enableSystem={true}
-                defaultTheme="system"
-              >
-                <Aoscompo>
-                  <Header />
-                  {children}
-                  <Footer />
-                </Aoscompo>
-                <FloatingActionButton />
-              </ThemeProvider>
-            </SessionProviderComp>
-          </AuthDialogProvider>
-        </LanguageProvider>
+      <body className="min-h-screen bg-background text-foreground font-sans antialiased">
+        {children}
       </body>
     </html>
   );

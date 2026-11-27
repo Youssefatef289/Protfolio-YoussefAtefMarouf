@@ -1,5 +1,6 @@
 "use client";
 import { SessionProvider } from "next-auth/react";
+import type { Session } from "next-auth";
 import React from "react";
 
 export default function SessionProviderComp({
@@ -7,11 +8,11 @@ export default function SessionProviderComp({
   session,
 }: {
   children: React.ReactNode;
-  session?: unknown;
+  session?: Session | null;
 }) {
   return (
     <>
-      <SessionProvider session={session as any}>{children}</SessionProvider>
+      <SessionProvider session={session}>{children}</SessionProvider>
     </>
   );
 }

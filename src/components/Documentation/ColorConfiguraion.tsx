@@ -38,8 +38,8 @@ export const ColorConfiguration = () => {
         </p>
         <div className='py-4 px-5 rounded-md bg-black mt-8'>
           <p className='text-sm text-gray-400 flex flex-col gap-2'>
-            <span>primary: "#2F73F2",</span>
-            <span>secondary: "#547593",</span>
+            <span>primary: &quot;#2F73F2&quot;,</span>
+            <span>secondary: &quot;#547593&quot;,</span>
           </p>
         </div>
       </div>

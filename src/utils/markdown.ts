@@ -15,11 +15,18 @@ export function getPostBySlug(slug: string, fields: string[] = []) {
   const { data, content } = matter(fileContents);
 
   type Items = {
-    // [key: string]: string;
-    [key: string]: string | object;
+    date: string;
+    title?: string;
+    slug?: string;
+    excerpt?: string;
+    coverImage?: string;
+    authorImage?: string;
+    content?: string;
+    metadata?: Record<string, unknown>;
+    [key: string]: string | Record<string, unknown> | undefined;
   };
 
-  const items: any = {};
+  const items: Items = { date: "" };
 
   function processImages(content: string) {
     // You can modify this function to handle image processing
