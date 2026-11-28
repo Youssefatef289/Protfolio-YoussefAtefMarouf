@@ -25,13 +25,13 @@ const Counter = ({ isColorMode }: { isColorMode: boolean }) => {
                 width={30}
                 height={30}
                 unoptimized
-              />
+              /> 
               <span className='text-5xl font-semibold text-midnight_text dark:text-white'>
                 {item.value}
-              </span>
+              </span> 
               <p className='text-base text-grey text-center max-w-[17.8125rem] w-full dark:text-white/50'>
                 {item.description}
-              </p>
+              </p> 
             </div>
           ))}
         </div>

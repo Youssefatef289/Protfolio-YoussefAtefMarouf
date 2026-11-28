@@ -23,7 +23,7 @@ export interface ServicePillar {
   description: string;
   ctaLabel: string;
   ctaHref: string;
-  illustrationType: "web" | "ecommerce" | "uiux";
+  illustrationType: "web" | "ecommerce" | "uiux" | "wordpress";
 }
 
 export interface CaseStudyItem {
@@ -228,6 +228,15 @@ export const siteContent = {
         ctaLabel: "ابدأ مشروعك",
         ctaHref: "#packages",
         illustrationType: "uiux",
+      },
+      {
+        number: "04",
+        title: "تصميم مواقع ومتاجر WordPress",
+        description:
+          "بناء مواقع شركات ومدونات ومتاجر WooCommerce احترافية بلوحة تحكم سهلة الإدارة، سرعة عالية، وتخصيص كامل يناسب هويتك.",
+        ctaLabel: "اطلب موقع ووردبريس",
+        ctaHref: "#packages",
+        illustrationType: "wordpress",
       },
     ] as ServicePillar[],
   },

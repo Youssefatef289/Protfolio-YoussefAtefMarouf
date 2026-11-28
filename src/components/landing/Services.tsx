@@ -4,7 +4,11 @@ import { siteContent } from "@/content/site";
 import { Eyebrow } from "./Eyebrow";
 import { Brush } from "./Brush";
 
-function ServiceIllustration({ type }: { type: "web" | "ecommerce" | "uiux" }) {
+function ServiceIllustration({
+  type,
+}: {
+  type: "web" | "ecommerce" | "uiux" | "wordpress";
+}) {
   if (type === "web") {
     return (
       <svg
@@ -48,6 +52,35 @@ function ServiceIllustration({ type }: { type: "web" | "ecommerce" | "uiux" }) {
     );
   }
 
+  if (type === "wordpress") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 240 160"
+        className="h-40 w-full max-w-[220px]"
+        fill="none"
+      >
+        <rect x="26" y="22" width="188" height="116" fill="#FFFFFF" stroke="#000" strokeWidth="3" />
+        <rect x="26" y="22" width="44" height="116" fill="#0D0D0D" stroke="#000" strokeWidth="3" />
+        <rect x="34" y="34" width="28" height="8" fill="#FACC14" />
+        <rect x="34" y="50" width="24" height="6" fill="#FFFFFF" opacity="0.7" />
+        <rect x="34" y="64" width="24" height="6" fill="#FFFFFF" opacity="0.7" />
+        <rect x="34" y="78" width="24" height="6" fill="#FFFFFF" opacity="0.7" />
+        <rect x="82" y="34" width="118" height="36" fill="#FACC14" stroke="#000" strokeWidth="2.5" />
+        <path
+          d="M98 44 L104 60 L110 47 L116 60 L122 44"
+          stroke="#000"
+          strokeWidth="3"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+        />
+        <rect x="132" y="46" width="56" height="10" fill="#000" />
+        <rect x="82" y="82" width="54" height="42" fill="#E8E8E8" stroke="#000" strokeWidth="2" />
+        <rect x="146" y="82" width="54" height="42" fill="#314EF2" stroke="#000" strokeWidth="2" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       aria-hidden="true"
@@ -83,7 +116,7 @@ export function Services() {
           <Brush>{services.headingLine3}</Brush>
         </h2>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {services.pillars.map((pillar) => (
             <article
               key={pillar.number}
@@ -95,13 +128,13 @@ export function Services() {
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-border bg-accent font-display text-sm font-black text-black shadow-brutal-sm">
                     {pillar.number}
                   </span>
-                  <h3 className="border-b-2 border-accent pb-1 text-xl font-black leading-[1.35] tracking-[-0.025em] text-foreground sm:text-2xl">
+                  <h3 className="border-b-2 border-accent pb-1 text-xl font-black leading-[1.35] tracking-[-0.025em] text-foreground">
                     {pillar.title}
                   </h3>
                 </div>
 
                 {/* Illustration Box */}
-                <div className="my-5 flex h-[220px] items-center justify-center border-2 border-border bg-[#F7F7F5] p-4 sm:h-[250px]">
+                <div className="my-5 flex h-[200px] items-center justify-center border-2 border-border bg-[#F7F7F5] p-4 sm:h-[220px]">
                   <ServiceIllustration type={pillar.illustrationType} />
                 </div>
 
