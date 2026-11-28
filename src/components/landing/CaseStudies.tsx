@@ -1,6 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useRef, useState, useCallback, useEffect } from "react";
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { siteContent } from "@/content/site";
 import { getImgPath } from "@/utils/image";
 import { Eyebrow } from "./Eyebrow";
@@ -8,6 +10,44 @@ import { Brush } from "./Brush";
 
 export function CaseStudies() {
   const { caseStudies } = siteContent;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = caseStudies.items.length;
+
+  const updateActiveIndex = useCallback(() => {
+    const el = trackRef.current;
+    if (!el || !el.firstElementChild) return;
+    const cardWidth =
+      (el.firstElementChild as HTMLElement).offsetWidth + 24;
+    if (cardWidth <= 0) return;
+    const idx = Math.round(Math.abs(el.scrollLeft) / cardWidth);
+    setActiveIndex(Math.min(Math.max(idx, 0), total - 1));
+  }, [total]);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", updateActiveIndex, { passive: true });
+    return () => el.removeEventListener("scroll", updateActiveIndex);
+  }, [updateActiveIndex]);
+
+  const scrollByCard = (direction: "next" | "prev") => {
+    const el = trackRef.current;
+    if (!el || !el.firstElementChild) return;
+    const cardWidth =
+      (el.firstElementChild as HTMLElement).offsetWidth + 24;
+    // In RTL, scrolling forward (next) moves scrollLeft negatively
+    const delta = direction === "next" ? -cardWidth : cardWidth;
+    el.scrollBy({ left: delta, behavior: "smooth" });
+  };
+
+  const scrollToCard = (index: number) => {
+    const el = trackRef.current;
+    if (!el || !el.firstElementChild) return;
+    const cardWidth =
+      (el.firstElementChild as HTMLElement).offsetWidth + 24;
+    el.scrollTo({ left: -index * cardWidth, behavior: "smooth" });
+  };
 
   return (
     <section
@@ -22,20 +62,63 @@ export function CaseStudies() {
           <Brush>{caseStudies.headingHighlight}</Brush>
         </h2>
 
-        <p className="mb-10 max-w-4xl text-lg font-medium leading-[1.7] text-muted-foreground">
+        <p className="mb-8 max-w-4xl text-lg font-medium leading-[1.7] text-muted-foreground">
           {caseStudies.description}
         </p>
 
-        <Eyebrow text={caseStudies.subEyebrow} />
+        {/* Sub-eyebrow + Slider Controls Row */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="h-3.5 w-11 shrink-0 border-2 border-border bg-accent"
+            />
+            <p className="text-xs font-black tracking-tight text-foreground sm:text-sm">
+              {caseStudies.subEyebrow}
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className="flex items-center gap-3">
+            <span
+              dir="ltr"
+              className="border-2 border-border bg-card px-3 py-1.5 font-display text-xs font-black text-foreground shadow-brutal-sm"
+            >
+              {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {String(total).padStart(2, "0")}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => scrollByCard("prev")}
+              aria-label="المشروع السابق"
+              className="yt-btn flex h-10 w-10 items-center justify-center bg-card text-foreground hover:bg-brand-yellow"
+            >
+              <ArrowRight className="size-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollByCard("next")}
+              aria-label="المشروع التالي"
+              className="yt-btn flex h-10 w-10 items-center justify-center bg-brand-yellow text-black"
+            >
+              <ArrowLeft className="size-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Smooth Horizontal Snap Slider */}
+        <div
+          ref={trackRef}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 scroll-smooth [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden"
+        >
           {caseStudies.items.map((item) => (
             <a
               key={item.id}
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="yt-card group flex flex-col justify-between overflow-hidden transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal"
+              className="yt-card group flex w-[84vw] shrink-0 snap-start flex-col justify-between overflow-hidden transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"
             >
               <div>
                 {/* Thumbnail */}
@@ -44,7 +127,7 @@ export function CaseStudies() {
                     src={getImgPath(item.image)}
                     alt={item.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
@@ -62,7 +145,7 @@ export function CaseStudies() {
                   <h3 className="text-lg font-black leading-[1.35] tracking-[-0.025em] text-foreground">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm font-normal leading-[1.65] text-muted-foreground">
+                  <p className="mt-2 line-clamp-2 text-sm font-normal leading-[1.65] text-muted-foreground">
                     {item.summary}
                   </p>
                 </div>
@@ -78,6 +161,26 @@ export function CaseStudies() {
                 </span>
               </div>
             </a>
+          ))}
+        </div>
+
+        {/* Square Pagination Indicators */}
+        <div
+          className="mt-4 flex items-center justify-center gap-2"
+          aria-label="مؤشرات المشاريع"
+        >
+          {caseStudies.items.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollToCard(idx)}
+              aria-label={`الانتقال إلى ${item.title}`}
+              className={`h-3 border-2 border-border transition-all duration-200 ${
+                activeIndex === idx
+                  ? "w-8 bg-brand-yellow shadow-brutal-sm"
+                  : "w-3 bg-card hover:bg-muted"
+              }`}
+            />
           ))}
         </div>
       </div>

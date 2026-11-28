@@ -11,6 +11,7 @@ import { Testimonials } from "@/components/landing/Testimonials";
 import { ContentGrid } from "@/components/landing/ContentGrid";
 import { About } from "@/components/landing/About";
 import { Footer } from "@/components/landing/Footer";
+import { FloatingContact } from "@/components/landing/FloatingContact";
 
 export default function Home() {
   return (
@@ -29,6 +30,7 @@ export default function Home() {
         <About />
       </main>
       <Footer />
+      <FloatingContact />
     </>
   );
 }
