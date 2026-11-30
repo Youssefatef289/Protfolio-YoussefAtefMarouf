@@ -197,9 +197,9 @@ export const siteContent = {
         name: "عناقيد",
         category: "استيراد وتصدير ولوجستيات",
         initials: "AN",
-        logo: "/images/brands/anakeed-logo.webp",
-        color: "#0F5257",
-        textColor: "#FFFFFF",
+        logo: "/images/brands/anakeed-logo.svg",
+        color: "#FFFFFF",
+        textColor: "#0D0D0D",
       },
       {
         name: "Oramtec",
