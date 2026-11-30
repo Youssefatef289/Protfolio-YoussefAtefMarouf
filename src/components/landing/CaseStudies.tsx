@@ -2,17 +2,20 @@
 
 import React, { useRef, useState, useCallback, useEffect } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
 import { siteContent } from "@/content/site";
+import { projects } from "@/content/projects";
 import { getImgPath } from "@/utils/image";
+import { useProjectModal } from "@/components/projects/ProjectModalContext";
 import { Eyebrow } from "./Eyebrow";
 import { Brush } from "./Brush";
 
 export function CaseStudies() {
   const { caseStudies } = siteContent;
+  const { openProject } = useProjectModal();
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const total = caseStudies.items.length;
+  const total = projects.length;
 
   const updateActiveIndex = useCallback(() => {
     const el = trackRef.current;
@@ -36,7 +39,6 @@ export function CaseStudies() {
     if (!el || !el.firstElementChild) return;
     const cardWidth =
       (el.firstElementChild as HTMLElement).offsetWidth + 24;
-    // In RTL, scrolling forward (next) moves scrollLeft negatively
     const delta = direction === "next" ? -cardWidth : cardWidth;
     el.scrollBy({ left: delta, behavior: "smooth" });
   };
@@ -112,70 +114,98 @@ export function CaseStudies() {
           ref={trackRef}
           className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 scroll-smooth [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden"
         >
-          {caseStudies.items.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
+          {projects.map((project, idx) => (
+            <article
+              key={project.slug}
               className="yt-card group flex w-[84vw] shrink-0 snap-start flex-col justify-between overflow-hidden transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"
             >
               <div>
-                {/* Thumbnail */}
-                <div className="relative aspect-video w-full overflow-hidden border-b-2 border-border bg-[#F7F7F5]">
-                  <Image
-                    src={getImgPath(item.image)}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </div>
+                {/* Clickable Image Button */}
+                <button
+                  type="button"
+                  onClick={() => openProject(project.slug)}
+                  aria-label={`عرض تفاصيل مشروع ${project.title}`}
+                  className="relative block w-full cursor-zoom-in overflow-hidden border-b-2 border-border bg-[#F7F7F5]"
+                >
+                  <div className="relative aspect-[16/10] w-full">
+                    <Image
+                      src={getImgPath(project.cover)}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  {/* Category Badge */}
+                  <span className="absolute start-3 top-3 border-2 border-border bg-brand-yellow px-2.5 py-1 text-[11px] font-black text-black shadow-[2px_2px_0_0_#000]">
+                    {project.category}
+                  </span>
+
+                  {/* Expand Icon */}
+                  <span className="absolute end-3 top-3 flex size-9 items-center justify-center border-2 border-border bg-panel text-black opacity-0 shadow-[2px_2px_0_0_#000] transition-opacity group-hover:opacity-100">
+                    <Maximize2 className="size-4" />
+                  </span>
+
+                  {/* Hover Bottom Bar */}
+                  <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between bg-brand-yellow px-4 py-2.5 text-sm font-black text-black transition-transform duration-200 group-hover:translate-y-0">
+                    عرض المشروع
+                    <ArrowLeft className="size-4" />
+                  </span>
+                </button>
 
                 {/* Content */}
                 <div className="p-5 sm:p-6">
-                  <div className="mb-2.5 flex flex-wrap items-center gap-2">
+                  <div className="mb-2 flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-muted-foreground">
-                      {item.tag}
+                      دراسة حالة {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span className="border border-border bg-accent px-2 py-0.5 font-display text-[11px] font-black text-black">
-                      <span dir="ltr">{item.result}</span>
-                    </span>
+                    {project.results[0] && (
+                      <span className="border border-border bg-accent px-2 py-0.5 font-display text-[11px] font-black text-black">
+                        <span dir="ltr">
+                          {project.results[0].value} {project.results[0].label}
+                        </span>
+                      </span>
+                    )}
                   </div>
                   <h3 className="text-lg font-black leading-[1.35] tracking-[-0.025em] text-foreground">
-                    {item.title}
+                    {project.title}
                   </h3>
                   <p className="mt-2 line-clamp-2 text-sm font-normal leading-[1.65] text-muted-foreground">
-                    {item.summary}
+                    {project.summary}
                   </p>
                 </div>
               </div>
 
               {/* Bottom Action Bar */}
-              <div className="mx-5 mb-5 flex items-center justify-between border-t border-border pt-4 sm:mx-6 sm:mb-6">
+              <button
+                type="button"
+                onClick={() => openProject(project.slug)}
+                className="mx-5 mb-5 flex cursor-pointer items-center justify-between border-t border-border pt-4 text-start sm:mx-6 sm:mb-6"
+              >
                 <span className="text-sm font-black text-foreground">
-                  معاينة المشروع
+                  اضغط لعرض التفاصيل والخطوات
                 </span>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-border bg-accent text-black shadow-brutal-sm transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:shadow-brutal">
                   <ArrowLeft className="size-4" />
                 </span>
-              </div>
-            </a>
+              </button>
+            </article>
           ))}
         </div>
 
         {/* Square Pagination Indicators */}
         <div
-          className="mt-4 flex items-center justify-center gap-2"
+          className="mt-4 flex flex-wrap items-center justify-center gap-2"
           aria-label="مؤشرات المشاريع"
         >
-          {caseStudies.items.map((item, idx) => (
+          {projects.map((project, idx) => (
             <button
-              key={item.id}
+              key={project.slug}
               type="button"
               onClick={() => scrollToCard(idx)}
-              aria-label={`الانتقال إلى ${item.title}`}
-              className={`h-3 border-2 border-border transition-all duration-200 ${
+              aria-label={`الانتقال إلى ${project.title}`}
+              className={`h-3 cursor-pointer border-2 border-border transition-all duration-200 ${
                 activeIndex === idx
                   ? "w-8 bg-brand-yellow shadow-brutal-sm"
                   : "w-3 bg-card hover:bg-muted"

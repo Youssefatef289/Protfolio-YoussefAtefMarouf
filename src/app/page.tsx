@@ -12,10 +12,11 @@ import { ContentGrid } from "@/components/landing/ContentGrid";
 import { About } from "@/components/landing/About";
 import { Footer } from "@/components/landing/Footer";
 import { FloatingContact } from "@/components/landing/FloatingContact";
+import { ProjectModalProvider } from "@/components/projects/ProjectModalContext";
 
 export default function Home() {
   return (
-    <>
+    <ProjectModalProvider>
       <Ticker />
       <Header />
       <main>
@@ -31,6 +32,6 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingContact />
-    </>
+    </ProjectModalProvider>
   );
 }

@@ -30,8 +30,8 @@ export function About() {
           {about.trustedSubtitle}
         </p>
 
-        {/* 4-column colored logo tiles (without cards) */}
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 5-column colored logo tiles (without cards) */}
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
           {trustedBy.brands.map((item) => (
             <div
               key={item.name}
