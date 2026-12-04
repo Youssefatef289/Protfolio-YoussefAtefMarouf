@@ -63,7 +63,7 @@ export function ContentGrid() {
                     type="button"
                     onClick={() => openProject(slug)}
                     aria-label={`عرض تفاصيل مشروع ${item.title}`}
-                    className="relative mt-auto block aspect-video w-full cursor-zoom-in overflow-hidden border-2 border-border bg-[#F7F7F5]"
+                    className="relative mt-auto block aspect-video w-full cursor-zoom-in overflow-hidden border-2 border-border bg-[#F7F7F5] dark:bg-panel"
                   >
                     <Image
                       src={getImgPath(item.image)}
@@ -72,7 +72,7 @@ export function ContentGrid() {
                       sizes="(max-width: 1024px) 100vw, 25vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute end-2 top-2 flex size-8 items-center justify-center border-2 border-border bg-panel text-black opacity-0 shadow-[2px_2px_0_0_#000] transition-opacity group-hover:opacity-100">
+                    <span className="absolute end-2 top-2 flex size-8 items-center justify-center border-2 border-border bg-panel text-black opacity-0 shadow-[2px_2px_0_0_var(--shadow-color)] transition-opacity group-hover:opacity-100">
                       <Maximize2 className="size-4" />
                     </span>
                     <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between bg-brand-yellow px-3 py-1.5 text-xs font-black text-black transition-transform duration-200 group-hover:translate-y-0">

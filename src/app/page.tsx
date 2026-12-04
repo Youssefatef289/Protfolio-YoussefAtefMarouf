@@ -2,11 +2,13 @@ import React from "react";
 import { Ticker } from "@/components/landing/Ticker";
 import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
+import { ToolsMarquee } from "@/components/landing/ToolsMarquee";
+import { SystemsSection } from "@/components/landing/SystemsSection";
 import { TrustedBy } from "@/components/landing/TrustedBy";
 import { Services } from "@/components/landing/Services";
 import { CaseStudies } from "@/components/landing/CaseStudies";
 import { CtaBand } from "@/components/landing/CtaBand";
-import { Packages } from "@/components/landing/Packages";
+import { ContactPricing } from "@/components/landing/ContactPricing";
 import { Testimonials } from "@/components/landing/Testimonials";
 import { ContentGrid } from "@/components/landing/ContentGrid";
 import { About } from "@/components/landing/About";
@@ -21,11 +23,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <ToolsMarquee />
+        <SystemsSection />
         <TrustedBy />
         <Services />
         <CaseStudies />
         <CtaBand />
-        <Packages />
+        <ContactPricing />
         <Testimonials />
         <ContentGrid />
         <About />

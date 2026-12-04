@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cairo, Space_Grotesk, Anton } from "next/font/google";
+import { Providers } from "./providers";
 import "./globals.css";
 
 const cairo = Cairo({
@@ -55,7 +56,7 @@ export default function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

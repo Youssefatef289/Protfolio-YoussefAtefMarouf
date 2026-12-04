@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   /* الخلفيات */
   --background: 44 65% 94%;          /* #FAF4E6 كريمي الصفحة */
@@ -25,11 +27,37 @@
   --border: 0 0% 0%;                 /* أسود دايمًا */
   --radius: 0rem;
 
+  /* لون الظلال الصلبة */
+  --shadow-color: #000000;
+
   /* الظلال الصلبة */
-  --shadow-brutal-sm: 3px 2px 0px 0px #000;
-  --shadow-brutal: 6px 4px 0px 0px #000;
-  --shadow-brutal-hover: 8px 6px 0px 0px #000;
-  --shadow-brutal-lg: 8px 6px 0px 0px #000;
+  --shadow-brutal-sm: 3px 2px 0px 0px var(--shadow-color);
+  --shadow-brutal: 6px 4px 0px 0px var(--shadow-color);
+  --shadow-brutal-hover: 8px 6px 0px 0px var(--shadow-color);
+  --shadow-brutal-lg: 8px 6px 0px 0px var(--shadow-color);
+}
+
+/* ===== الوضع الداكن — نفس الهوية (كريمي / أزرق / أصفر) ===== */
+.dark {
+  --background: 0 0% 6%;             /* #0F0F0F */
+  --foreground: 44 65% 94%;          /* #FAF4E6 كريمي */
+  --card: 0 0% 11%;                  /* #1C1C1C */
+  --panel: 0 0% 8%;                  /* #141414 */
+  --muted: 0 0% 15%;                 /* #262626 */
+  --muted-foreground: 44 18% 74%;    /* رمادي دافئ */
+
+  --brand-blue: 231 88% 64%;         /* أزرق أوضح على الداكن */
+  --brand-blue-hover: 231 88% 56%;
+  --brand-yellow: 48 96% 53%;        /* نفس الأصفر */
+  --brand-yellow-dark: 43 88% 46%;
+  --accent: 48 96% 53%;
+  --promo-red: 0 84% 62%;
+
+  --surface-inverse: 0 0% 0%;
+  --surface-inverse-foreground: 0 0% 100%;
+
+  --border: 44 65% 94%;              /* حدود كريمي واضحة */
+  --shadow-color: #faf4e6;           /* ظلال صلبة كريمي */
 }
 
 @theme inline {
@@ -86,22 +114,22 @@
 
 @layer utilities {
   .border-brutal {
-    border: 2px solid #000;
+    border: 2px solid hsl(var(--border));
   }
   .border-brutal-3 {
-    border: 3px solid #000;
+    border: 3px solid hsl(var(--border));
   }
   .shadow-brutal-sm {
-    box-shadow: 3px 2px 0 0 #000;
+    box-shadow: 3px 2px 0 0 var(--shadow-color);
   }
   .shadow-brutal {
-    box-shadow: 6px 4px 0 0 #000;
+    box-shadow: 6px 4px 0 0 var(--shadow-color);
   }
   .shadow-brutal-hover {
-    box-shadow: 8px 6px 0 0 #000;
+    box-shadow: 8px 6px 0 0 var(--shadow-color);
   }
   .shadow-brutal-lg {
-    box-shadow: 8px 6px 0 0 #000;
+    box-shadow: 8px 6px 0 0 var(--shadow-color);
   }
 
   .hero-h1-stroke {

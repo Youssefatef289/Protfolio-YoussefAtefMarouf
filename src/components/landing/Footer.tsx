@@ -1,44 +1,7 @@
 import React from "react";
-import { MessageCircle } from "lucide-react";
+import { FaEnvelope, FaFacebookF, FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { siteContent } from "@/content/site";
 import { Logo } from "./Logo";
-
-function GithubIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-      className={className}
-    >
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
-
-function LinkedinIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-      className={className}
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
 
 export function Footer() {
   const { brand, footer } = siteContent;
@@ -47,17 +10,27 @@ export function Footer() {
     {
       label: "GitHub",
       href: brand.githubUrl,
-      icon: GithubIcon,
+      icon: FaGithub,
     },
     {
       label: "LinkedIn",
       href: brand.linkedinUrl,
-      icon: LinkedinIcon,
+      icon: FaLinkedinIn,
+    },
+    {
+      label: "Facebook",
+      href: brand.facebookUrl,
+      icon: FaFacebookF,
     },
     {
       label: "WhatsApp",
       href: brand.whatsappUrl,
-      icon: MessageCircle,
+      icon: FaWhatsapp,
+    },
+    {
+      label: "البريد الإلكتروني",
+      href: `mailto:${brand.email}`,
+      icon: FaEnvelope,
     },
   ];
 
@@ -75,20 +48,25 @@ export function Footer() {
               {brand.tagline}
             </p>
 
-            {/* 3 Square Social Buttons */}
-            <div className="flex items-center gap-3">
+            {/* Official Brand Social Icons */}
+            <div className="flex flex-wrap items-center gap-3">
               {socials.map((item) => {
                 const IconComp = item.icon;
                 return (
                   <a
                     key={item.label}
                     href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={
+                      item.href.startsWith("mailto:")
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
                     aria-label={item.label}
+                    title={item.label}
                     className="flex h-10 w-10 items-center justify-center border-2 border-white/40 text-white transition-colors duration-150 hover:border-brand-yellow hover:bg-brand-yellow hover:text-black"
                   >
-                    <IconComp className="size-5" />
+                    <IconComp className="size-4" aria-hidden="true" />
                   </a>
                 );
               })}
@@ -126,8 +104,14 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-12 border-t border-white/15 pt-8 text-center text-xs font-normal text-white/60">
-          {footer.copyright}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-center text-xs font-normal text-white/60 sm:flex-row sm:text-start">
+          <span>{footer.copyright}</span>
+          <a
+            href="#hero"
+            className="font-bold text-white transition-colors hover:text-brand-yellow"
+          >
+            العودة للأعلى ↑
+          </a>
         </div>
       </div>
     </footer>

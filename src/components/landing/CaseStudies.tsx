@@ -125,7 +125,7 @@ export function CaseStudies() {
                   type="button"
                   onClick={() => openProject(project.slug)}
                   aria-label={`عرض تفاصيل مشروع ${project.title}`}
-                  className="relative block w-full cursor-zoom-in overflow-hidden border-b-2 border-border bg-[#F7F7F5]"
+                  className="relative block w-full cursor-zoom-in overflow-hidden border-b-2 border-border bg-[#F7F7F5] dark:bg-panel"
                 >
                   <div className="relative aspect-[16/10] w-full">
                     <Image
@@ -138,12 +138,12 @@ export function CaseStudies() {
                   </div>
 
                   {/* Category Badge */}
-                  <span className="absolute start-3 top-3 border-2 border-border bg-brand-yellow px-2.5 py-1 text-[11px] font-black text-black shadow-[2px_2px_0_0_#000]">
+                  <span className="absolute start-3 top-3 border-2 border-border bg-brand-yellow px-2.5 py-1 text-[11px] font-black text-black shadow-[2px_2px_0_0_var(--shadow-color)]">
                     {project.category}
                   </span>
 
                   {/* Expand Icon */}
-                  <span className="absolute end-3 top-3 flex size-9 items-center justify-center border-2 border-border bg-panel text-black opacity-0 shadow-[2px_2px_0_0_#000] transition-opacity group-hover:opacity-100">
+                  <span className="absolute end-3 top-3 flex size-9 items-center justify-center border-2 border-border bg-panel text-black opacity-0 shadow-[2px_2px_0_0_var(--shadow-color)] transition-opacity group-hover:opacity-100">
                     <Maximize2 className="size-4" />
                   </span>
 

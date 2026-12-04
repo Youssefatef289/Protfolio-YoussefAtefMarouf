@@ -56,6 +56,36 @@ export interface TestimonialItem {
   quote: string;
 }
 
+export interface ToolItem {
+  name: string;
+  iconKey: string;
+}
+
+export interface SystemPillar {
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  techLine: string;
+  illustration: "crm" | "saas" | "dashboard" | "bilingual";
+}
+
+export interface PricingPackage {
+  id: string;
+  number: string;
+  name: string;
+  description: string;
+  duration: string;
+  badge?: string;
+  featured?: boolean;
+  features: string[];
+  prices: {
+    EGP: string;
+    SAR: string;
+    USD: string;
+  };
+}
+
 export interface ContentCardItem {
   number: string;
   title: string;
@@ -80,7 +110,7 @@ export const siteContent = {
     facebookUrl: "https://www.facebook.com/share/14T5rwc9rBk/?mibextid=wwXIfr",
     cvUrl: "/images/Youssef/Youssef Atef Maarouf  CV (1).pdf",
     heroPortrait: "/images/Youssef/Hero - Youssef.jpeg",
-    aboutPhoto: "/images/Youssef/WeOrex.jpg",
+    aboutPhoto: "/images/Youssef/hero-1.jpeg",
   },
 
   ticker: {
@@ -121,6 +151,96 @@ export const siteContent = {
       { value: "+15", label: "عميل سعيد" },
       { value: "4+", label: "سنوات خبرة" },
     ] as StatItem[],
+  },
+
+  tools: {
+    eyebrow: "الأدوات والتقنيات",
+    headingPrefix: "بشتغل بـ",
+    headingHighlight: "أدوات حديثة",
+    description:
+      "مجموعة التقنيات اللي بستخدمها يوميًا في بناء واجهات سريعة، متاجر إلكترونية، ولوحات تحكم قابلة للتوسع.",
+    rows: [
+      [
+        { name: "React", iconKey: "react" },
+        { name: "Next.js", iconKey: "nextjs" },
+        { name: "TypeScript", iconKey: "typescript" },
+        { name: "JavaScript", iconKey: "javascript" },
+        { name: "Tailwind CSS", iconKey: "tailwindcss" },
+        { name: "HTML5", iconKey: "html5" },
+        { name: "CSS3", iconKey: "css" },
+        { name: "Framer Motion", iconKey: "framer" },
+        { name: "Redux Toolkit", iconKey: "redux" },
+        { name: "Vite", iconKey: "vite" },
+      ],
+      [
+        { name: "Node.js", iconKey: "nodejs" },
+        { name: "REST API", iconKey: "openapi" },
+        { name: "MongoDB", iconKey: "mongodb" },
+        { name: "Firebase", iconKey: "firebase" },
+        { name: "Supabase", iconKey: "supabase" },
+        { name: "Prisma", iconKey: "prisma" },
+        { name: "Git", iconKey: "git" },
+        { name: "GitHub", iconKey: "github" },
+        { name: "Vercel", iconKey: "vercel" },
+        { name: "NPM", iconKey: "npm" },
+      ],
+      [
+        { name: "Figma", iconKey: "figma" },
+        { name: "WordPress", iconKey: "wordpress" },
+        { name: "WooCommerce", iconKey: "woocommerce" },
+        { name: "Google Analytics", iconKey: "ga" },
+        { name: "Search Console", iconKey: "gsc" },
+        { name: "Meta Business", iconKey: "meta" },
+        { name: "Postman", iconKey: "postman" },
+      ],
+    ] as ToolItem[][],
+  },
+
+  systems: {
+    eyebrow: "ما أقدمه والأنظمة التقنية",
+    headingLine1: "أنظمة CRM و ERP، منصات SaaS،",
+    headingLine2Prefix: "ولوحات تحكم",
+    headingHighlight: "تفاعلية",
+    description:
+      "خبرة عملية متقدمة في بناء تطبيقات مؤسسية متكاملة وسريعة تلبي احتياجات إدارة الأعمال بدقة فائقة، مع دعم كامل للغتين العربية والإنجليزية (RTL & LTR) بأعلى معايير تجربة المستخدم.",
+    items: [
+      {
+        number: "01",
+        category: "أنظمة مؤسسية",
+        title: "أنظمة CRM & ERP متكاملة",
+        description:
+          "تطوير واجهات إدارة العملاء والمبيعات والمخزون بتدفق عمل سلس يربط الفريق ويقلل الأخطاء اليدوية.",
+        techLine: "REACT • TYPESCRIPT • أتمتة الأعمال • SQL",
+        illustration: "crm",
+      },
+      {
+        number: "02",
+        category: "منصات سحابية",
+        title: "منصات سحابية (SaaS)",
+        description:
+          "بناء تطبيقات ويب متعددة المستخدمين باشتراكات وصلاحيات دقيقة وأداء مستقر قابل للتوسع.",
+        techLine: "NEXT.JS • مصادقة آمنة • اشتراكات • APIS",
+        illustration: "saas",
+      },
+      {
+        number: "03",
+        category: "لوحات تحكم",
+        title: "لوحات تحكم تفاعلية (Dashboards)",
+        description:
+          "تحويل البيانات والتقارير المعقدة إلى مؤشرات أداء واضحة وجداول سريعة تساعد في اتخاذ القرار.",
+        techLine: "جداول بيانات • رسوم بيانية • مؤشرات أداء فورية",
+        illustration: "dashboard",
+      },
+      {
+        number: "04",
+        category: "ثنائي اللغة",
+        title: "دعم كامل للغتين (عربي وإنجليزي)",
+        description:
+          "تصميم وهندسة واجهات تدعم الانتقال اللحظي بين العربية RTL والإنجليزية LTR بتناسق بصري كامل.",
+        techLine: "عربي RTL • إنجليزي LTR • توطين رقمي متكامل",
+        illustration: "bilingual",
+      },
+    ] as SystemPillar[],
   },
 
   trustedBy: {
@@ -401,6 +521,74 @@ export const siteContent = {
         ctaHref: "https://wa.me/201505991425?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A",
       },
     ] as PackageItem[],
+  },
+
+  pricing: {
+    eyebrow: "لنتحدث معًا",
+    headingPrefix: "لنتحدث عن",
+    headingHighlight: "مشروعك القادم",
+    description:
+      "اختر الباقة التقديرية المناسبة لمشروعك من القائمة، ثم أرسل تفاصيلك عبر النموذج مباشرة على واتساب.",
+    packages: [
+      {
+        id: "landing",
+        number: "01",
+        badge: "الأكثر طلبًا",
+        featured: true,
+        name: "موقع تعريفي / صفحة هبوط",
+        duration: "3 - 5 أيام عمل",
+        description:
+          "مناسب للشركات الناشئة، صفحات الهبوط السريعة، وبناء حضور رقمي أنيق.",
+        features: [
+          "تصميم متجاوب 100% للموبايل والديسكتوب",
+          "دعم اللغة العربية والإنجليزية (RTL & LTR)",
+          "حركات وتفاعلات سلسة + تهيئة SEO أساسية",
+        ],
+        prices: { EGP: "4,500", SAR: "350", USD: "95" },
+      },
+      {
+        id: "business",
+        number: "02",
+        name: "موقع تعريفي متكامل",
+        duration: "7 - 12 يوم عمل",
+        description:
+          "موقع شركة متعدد الصفحات يعرض خدماتك وأعمالك ويبني ثقة العملاء.",
+        features: [
+          "حتى 6 صفحات متكاملة (الرئيسية، الخدمات، الأعمال...)",
+          "تهيئة كاملة لمحركات البحث (SEO)",
+          "سرعة تحميل فائقة وأداء مضمون",
+        ],
+        prices: { EGP: "8,500", SAR: "650", USD: "175" },
+      },
+      {
+        id: "ecommerce",
+        number: "03",
+        name: "متجر إلكتروني ذكي",
+        duration: "2 - 4 أسابيع",
+        description:
+          "متجر متكامل بسلة مشتريات ذكية وإتمام طلب عبر واتساب أو الدفع الإلكتروني.",
+        features: [
+          "عرض منتجات غير محدود مع تصنيفات وفلاتر",
+          "سلة مشتريات + إتمام طلب عبر الواتساب",
+          "لوحة تحكم سهلة لإدارة المنتجات والطلبات",
+        ],
+        prices: { EGP: "13,500", SAR: "1,000", USD: "280" },
+      },
+      {
+        id: "custom",
+        number: "04",
+        name: "باقة مخصصة / استشارة",
+        duration: "مرن حسب الاتفاق",
+        description:
+          "لتطوير ميزات محددة، تحسين أداء موقع قائم، أو تنفيذ مشروع بمواصفات خاصة.",
+        features: [
+          "تحليل المتطلبات ووضع خطة تنفيذ واضحة",
+          "إمكانية التعاقد بالمشروع أو بنظام الساعات",
+          "مراجعة الكود وتحسين السرعة وتجربة المستخدم",
+        ],
+        prices: { EGP: "حسب النطاق", SAR: "حسب النطاق", USD: "حسب النطاق" },
+      },
+    ] as PricingPackage[],
   },
 
   testimonials: {

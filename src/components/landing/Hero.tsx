@@ -13,16 +13,6 @@ export function Hero() {
       id="hero"
       className="relative flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden bg-background py-12 sm:py-16 lg:py-20"
     >
-      {/* 4x4 Black Dot Grid Decoration */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-8 start-6 hidden grid-cols-4 gap-2.5 opacity-80 lg:grid"
-      >
-        {Array.from({ length: 16 }).map((_, i) => (
-          <span key={i} className="h-1.5 w-1.5 bg-foreground" />
-        ))}
-      </div>
-
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
         {/* Portrait Column — First on mobile, Second (Left in RTL) on desktop */}
         <div className="hero-portrait relative order-1 flex items-center justify-center lg:order-2">
@@ -73,7 +63,7 @@ export function Hero() {
                 height={480}
                 priority
                 sizes="(max-width: 640px) 216px, (max-width: 1024px) 272px, 380px"
-                className="h-auto w-full border-3 border-border object-cover shadow-brutal"
+                className="h-auto w-full object-cover"
               />
             </div>
           </div>

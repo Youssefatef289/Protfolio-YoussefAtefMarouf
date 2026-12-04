@@ -2,13 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, ExternalLink, X, ZoomIn } from "lucide-react";
 import type { Project } from "@/content/projects";
 import { getImgPath } from "@/utils/image";
@@ -26,6 +20,39 @@ type Props = {
   onClose: () => void;
 };
 
+function ReadingProgress({
+  containerRef,
+}: {
+  containerRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const max = el.scrollHeight - el.clientHeight;
+      const value = max > 0 ? Math.min(Math.max(el.scrollTop / max, 0), 1) : 0;
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${value})`;
+      }
+    };
+
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    return () => el.removeEventListener("scroll", update);
+  }, [containerRef]);
+
+  return (
+    <div
+      ref={barRef}
+      className="h-[3px] origin-right bg-[#FACC14]"
+      aria-hidden="true"
+    />
+  );
+}
+
 export function ProjectModal({ project, onClose }: Props) {
   const [active, setActive] = useState<string>("overview");
   const [image, setImage] = useState(0);
@@ -34,13 +61,6 @@ export function ProjectModal({ project, onClose }: Props) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const lastFocused = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({ container: bodyRef });
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.3,
-  });
 
   /* Reset active tab, image, lightbox, and scroll position when project changes */
   useEffect(() => {
@@ -263,10 +283,7 @@ export function ProjectModal({ project, onClose }: Props) {
                   </button>
                 ))}
               </div>
-              <motion.div
-                className="h-[3px] origin-right bg-[#FACC14]"
-                style={{ scaleX: progress }}
-              />
+              <ReadingProgress containerRef={bodyRef} />
             </nav>
 
             {/* ===== Scrollable Body ===== */}
